@@ -157,3 +157,7 @@ Deploy only after the Firebase project, Authentication providers, allowlist and 
 - Customer accounts are optional for shopping; cart and demo checkout work without signing in.
 - No payments are processed, no orders are fulfilled and no payment details are requested.
 - No open-source licence is granted. Client work shared with permission for portfolio review.
+
+## Connect
+
+- You can connect with me at dipanjandatta.dev@gmail.com.
