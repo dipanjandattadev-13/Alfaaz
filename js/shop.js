@@ -146,7 +146,12 @@
       // Dynamically import Firestore functions
       import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js')
         .then(function(fb) {
-          return fb.getDocs(fb.collection(window.firebaseDb, 'products'));
+          return Promise.race([
+            fb.getDocs(fb.collection(window.firebaseDb, 'products')),
+            new Promise(function(_, reject) {
+              setTimeout(function() { reject(new Error('timeout')); }, 6000);
+            })
+          ]);
         })
         .then(function(snap) {
           if (snap.empty) { useFallback(); return; }
@@ -179,6 +184,15 @@
     waitForFirestore();
   }
 
+  function renderLoading() {
+    if (coming) coming.style.display = 'none';
+    if (grid) {
+      grid.style.display = '';
+      grid.innerHTML = '<p class="shop__loading">Loading collection…</p>';
+    }
+    if (countEl) countEl.textContent = 'Loading…';
+  }
+
   function useFallback() {
     allProducts = FALLBACK;
     renderCategory(currentCat);
@@ -194,8 +208,8 @@
     t.classList.toggle('shop__tab--active', t.getAttribute('data-category') === currentCat);
   });
 
-  // Show fallback immediately, then update from Firestore
-  useFallback();
+  // Wait for the live catalogue; fall back only if Firestore is unavailable
+  renderLoading();
   loadFromFirestore();
 
 })();

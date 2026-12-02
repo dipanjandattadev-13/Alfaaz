@@ -95,6 +95,7 @@ const SKIP_ANCESTOR = [
   '.alfaaz-toast-container',
   '#checkout-modal','.checkout-backdrop',
   '.pdp-related',
+  '.site-footer',        // structural navigation/social links, not editable copy
 ].join(',');
 
 const SKIP_TAGS = new Set([

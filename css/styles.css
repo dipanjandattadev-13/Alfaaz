@@ -1664,6 +1664,15 @@ textarea:focus-visible {
   padding-bottom: 60px;
 }
 
+.shop__loading {
+  grid-column: 1 / -1;
+  padding: 3.5rem 0;
+  color: #999;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
 @media (min-width: 600px) {
   .shop__grid {
     grid-template-columns: repeat(2, 1fr);
